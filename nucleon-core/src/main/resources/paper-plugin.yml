@@ -1,0 +1,28 @@
+name: Nucleon
+version: '0.1.0'
+main: org.nucleon.core.NucleonCorePlugin
+api-version: '26.2'
+description: 'Современный Kotlin-фреймворк для плагинов Paper.'
+author: AnleaR
+
+# Мягкие зависимости на интеграции: грузимся ПОСЛЕ них (load: AFTER), чтобы к
+# моменту onEnable они уже были доступны; join-classpath — чтобы их API-классы
+# были видны нашему classloader'у. required: false — работаем и без них.
+dependencies:
+  server:
+    Vault:
+      load: AFTER
+      required: false
+      join-classpath: true
+    LuckPerms:
+      load: AFTER
+      required: false
+      join-classpath: true
+    PlaceholderAPI:
+      load: AFTER
+      required: false
+      join-classpath: true
+    HeadDatabase:
+      load: AFTER
+      required: false
+      join-classpath: true

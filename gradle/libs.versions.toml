@@ -1,0 +1,70 @@
+# Единый каталог версий (Gradle Version Catalog).
+# Здесь — весь стек Nucleon. Меняем версию в одном месте.
+
+[versions]
+# Тулчейн / язык
+java = "25"
+kotlin = "2.4.0"
+
+# Платформа (compileOnly — предоставляется сервером, в jar не входит)
+paper = "26.2.build.48-alpha"
+
+# Корутины и мост к планировщику Bukkit/Folia
+coroutines = "1.11.0"
+mccoroutine = "2.22.0"
+
+# Конфиги (с сохранением комментариев в YAML) + Kotlin-модуль
+configurate = "4.2.0"
+
+# Меню
+invui = "2.2.0"
+
+# Redis (режим REDIS межсерверного обмена)
+jedis = "5.2.0"
+
+# Хранилище
+hikari = "7.1.0"
+postgresql = "42.7.12"
+
+# Сборка fat-jar с релокацией
+shadow = "9.4.3"
+
+# Интеграции (compileOnly — предоставляют сами плагины в рантайме)
+vault = "1.7.1"
+luckperms = "5.5"
+placeholderapi = "2.11.6"
+
+# Тесты
+junit = "5.11.4"
+h2 = "2.3.232"
+
+[libraries]
+paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper" }
+
+kotlinx-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+
+# API — то, что видим в коде; Core — реализация моста, нужна в рантайме.
+mccoroutine-bukkit-api  = { module = "com.github.shynixn.mccoroutine:mccoroutine-bukkit-api",  version.ref = "mccoroutine" }
+mccoroutine-bukkit-core = { module = "com.github.shynixn.mccoroutine:mccoroutine-bukkit-core", version.ref = "mccoroutine" }
+
+configurate-core         = { module = "org.spongepowered:configurate-core",         version.ref = "configurate" }
+configurate-yaml         = { module = "org.spongepowered:configurate-yaml",         version.ref = "configurate" }
+configurate-extra-kotlin = { module = "org.spongepowered:configurate-extra-kotlin", version.ref = "configurate" }
+
+invui      = { module = "xyz.xenondevs.invui:invui",   version.ref = "invui" }
+jedis      = { module = "redis.clients:jedis",         version.ref = "jedis" }
+
+vault-api      = { module = "com.github.MilkBowl:VaultAPI", version.ref = "vault" }
+luckperms-api  = { module = "net.luckperms:api",           version.ref = "luckperms" }
+placeholderapi = { module = "me.clip:placeholderapi",      version.ref = "placeholderapi" }
+
+hikari     = { module = "com.zaxxer:HikariCP",        version.ref = "hikari" }
+postgresql = { module = "org.postgresql:postgresql",  version.ref = "postgresql" }
+
+junit-jupiter           = { module = "org.junit.jupiter:junit-jupiter",            version.ref = "junit" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+h2                      = { module = "com.h2database:h2",                       version.ref = "h2" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+shadow     = { id = "com.gradleup.shadow",      version.ref = "shadow" }
